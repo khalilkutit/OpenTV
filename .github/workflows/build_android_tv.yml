@@ -39,3 +39,10 @@ jobs:
           name: OpenTV-AndroidTV-APK
           path: androidtv/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp androidtv/app/build/outputs/apk/debug/app-debug.apk OpenTV.apk
+          gh release create "v0.1-${{ github.run_number }}" OpenTV.apk --title "OpenTV Android TV" --notes "Android TV test version"
